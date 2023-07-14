@@ -24,6 +24,7 @@ In het EJS bestand heb ik de volgende code gemaakt:
     <input type="submit" value="CHOOSE DAY 🚀">
   </form>
 ```
+![image](https://github.com/r20222/NASA-Astronomy-Picture-Of-The-Day/assets/101579892/7ed37201-25fc-4e99-aaab-1e645616b46a)
 
 Met `value="<%= apodData.date %>"` haal je datum op die in de op dat moment gekoppelde api staat.
 
