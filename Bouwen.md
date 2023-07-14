@@ -78,3 +78,11 @@ Bekijk hieronder het formulier:
 ```
 
 `method="post"` Is hier heel belangrijk. Verder is het belangrijk om een `name` toe te voegen aan de `input`. Het klopt dat er geen mogelijkheid is om de datum toe te voegen, want ik wil dat dat automatisch de datum pakt van de dag die op dat moment is weergegeven.
+
+Om te kunnen posten is het belangrijk om de volgende code te gebruiken om het afhandelen van de formulieren te regelen:
+
+```JS
+// Stel afhandeling van formulieren in
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+```
