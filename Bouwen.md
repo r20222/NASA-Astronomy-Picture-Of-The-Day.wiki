@@ -62,7 +62,7 @@ Bekijk hieronder het formulier:
 
 ```EJS
 <h6>Add your message:</h6>
-<form action="/day.ejs" method="post">
+<form action="/day.ejs?day=<%= apodData.date %>" method="post">
     <fieldset class="post-form">
         <label for="Name">Name:
         <input name="Name" id="Name" type="text" required>
@@ -79,6 +79,14 @@ Bekijk hieronder het formulier:
 ```
 
 `method="post"` Is hier heel belangrijk. Verder is het belangrijk om een `name` toe te voegen aan de `input`. Het klopt dat er geen mogelijkheid is om de datum toe te voegen, want ik wil dat dat automatisch de datum pakt van de dag die op dat moment is weergegeven.
+
+Het is belangrijk om aan de action de datum mee te geven zodat je kan ophalen op welke datum word gereageerd zodat je daarna weer naar dezelfde datum wordt teruggestuurd: `action="/day.ejs?day=<%= apodData.date %>"`. Bekijk de volgende JS code om te zien hoe je bij succes weer op dezelfde pagina komt:
+
+```JS
+if (data.id) {
+      const chosenDay = req.query.day
+      res.redirect(`/day.ejs?day=${chosenDay}`) 
+```
 
 Om te kunnen posten is het belangrijk om de volgende code te gebruiken om het afhandelen van de formulieren te regelen:
 
