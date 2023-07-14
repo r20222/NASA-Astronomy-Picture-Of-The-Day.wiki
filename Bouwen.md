@@ -95,3 +95,47 @@ Om te kunnen posten is het belangrijk om de volgende code te gebruiken om het af
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 ```
+
+Bekijk de onderstaande code van POST:
+
+```JS
+app.post('/day.ejs', (req, res) => {
+
+  const urlRetoolApi = "https://retoolapi.dev/kaI0zp/data"
+
+  // om de juiste datum aan reactie te koppelen
+  const chosenDay = req.query.day 
+  req.body.Date = chosenDay;
+
+  postJson(urlRetoolApi, req.body, req.body.Date).then((data) => {
+
+
+    console.log(data.id)
+    if (data.id) {
+      
+      res.redirect(`/day.ejs?day=${chosenDay}`) 
+      console.log('succes')
+    } else {
+      console.log('geen succes')
+      res.render('new')
+    }
+  })
+})
+
+```
+
+Vergeet niet de postJson functie toe te voegen:
+
+```JS
+// om te kunnen posten heb je de postjson functie nodig
+
+export async function postJson(url, body) {
+  return await fetch(url, {
+    method: 'post',
+    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json' },
+  })
+    .then((response) => response.json())
+    .catch((error) => error)
+}
+```
