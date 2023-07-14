@@ -47,3 +47,34 @@ app.get('/day.ejs', (request, response) => {
 ```
 
 Als je datum hebt gekozen met de datum picker komt die datum automatisch in de url te staan. Daardoor kan je die datum ophalen met `const chosenDay = request.query.day`. Als je dit gedaan hebt kan je daarna de API url aanpassen door de uitgekozen datum erbij te voegen om de specifieke data van die dag te laden ` const apodUrl = `https://api.nasa.gov/planetary/apod?api_key=${process.env.APOD}&date=${chosenDay}`.
+
+
+### Zelf API maken
+
+Het leek mij heel leuk om voor elke foto een mogelijkheid te geven om een reactie erover achter te laten. Hier heb je een API voor nodig. Op internet het ik de volgende website gevonden waar een gratis API gemakkelijk en snel kan opzetten: [retool](https://retool.com/api-generator/). Dankzij deze API heb ik nu weten te maken met `POST` dat mensen een reactie achter kunnen laten.
+
+### Reactie POSTen naar API
+
+Om dit te maken heb ik ervoor gezorgd dat er in de API de volgende waarde te vinden zijn: 'Name', 'Date', 'Message'. De datum is ook heel belangrijk omdat ik die nodig ga hebben om een reactie aan een juiste foto te kunnen koppelen.
+
+Bekijk hieronder het formulier:
+
+```EJS
+<h6>Add your message:</h6>
+<form action="/day.ejs" method="post">
+    <fieldset class="post-form">
+        <label for="Name">Name:
+        <input name="Name" id="Name" type="text" required>
+        </label>
+
+        <label for="Message">Message:
+        <input name="Message" id="Message" type="text" required>
+        </label>
+
+        <input type="submit" value="Send">
+
+    </fieldset>
+</form>
+```
+
+`method="post"` Is hier heel belangrijk. Verder is het belangrijk om een `name` toe te voegen aan de `input`. Het klopt dat er geen mogelijkheid is om de datum toe te voegen, want ik wil dat dat automatisch de datum pakt van de dag die op dat moment is weergegeven.
