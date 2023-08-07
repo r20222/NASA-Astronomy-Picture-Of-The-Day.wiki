@@ -30,12 +30,12 @@ Hiermee lukte het om styling weg te halen, maar html tags bleven helaas. Ik snap
 
 ```JS
 // Middleware om HTML-tags te verwijderen
-// app.use((req, res, next) => {
-//   for (const key in req.body) {
-//     if (typeof req.body[key] === 'string') {
-//       req.body[key] = req.body[key].replace(/<\/?[^>]+(>|$)/g, '');
-//     }
-//   }
-//   next();
-// });
+app.use((req, res, next) => {
+  for (const key in req.body) {
+    if (typeof req.body[key] === 'string') {
+      req.body[key] = req.body[key].replace(/<\/?[^>]+(>|$)/g, '');
+    }
+  }
+  next();
+});
 ```
