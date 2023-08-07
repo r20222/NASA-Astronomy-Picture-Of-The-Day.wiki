@@ -39,3 +39,7 @@ app.use((req, res, next) => {
   next();
 });
 ```
+
+Na te testen blijkt dat ik alsnog wel rare tekens kan gebruiken, maar de html tags worden weggehaald. Bekijk het volgende bericht:
+
+![image](https://github.com/r20222/NASA-Astronomy-Picture-Of-The-Day/assets/101579892/e6e09245-c5e2-4a72-9fda-6500224a31e3)
